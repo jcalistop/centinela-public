@@ -1,0 +1,2 @@
+# Dependencia de tools/pdf_outline.py para calcular las páginas del índice.
+pypdf==6.21.4

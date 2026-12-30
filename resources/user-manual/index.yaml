@@ -2,8 +2,123 @@ version: 1
 defaults:
   fallback_id: general
 
-# Ordered rules, first match wins.
+# Ordered rules, first match wins. Keep the exact Metas rules before the
+# broad `metas.instrument.indicators.` prefix.
 rules:
-  - match: { type: route_exact, value: voyager.dashboard }
+  # Inicio
+  - match: { type: route_exact, value: 'voyager.dashboard' }
+    target: { id: centinela-dashboard }
+  - match: { type: route_prefix, value: 'centinela.dashboard.detail' }
     target: { id: centinela-dashboard }
 
+  # COMGES: consulta y ficha
+  - match: { type: route_prefix, value: 'voyager.compromisos.' }
+    target: { id: comges }
+  - match: { type: route_prefix, value: 'voyager.indicadores-comges.' }
+    target: { id: comges }
+
+  # COMGES: formularios de evaluación y medios de verificación
+  - match: { type: route_prefix, value: 'voyager.evaluaciones-comges.' }
+    target: { id: comges-carga }
+  - match: { type: route_prefix, value: 'voyager.medios-verificacion.' }
+    target: { id: comges-carga }
+  - match: { type: route_prefix, value: 'comges.carga-masiva-resultados.' }
+    target: { id: comges-carga }
+  - match: { type: route_exact, value: 'descargar-verificables-comges' }
+    target: { id: comges-carga }
+  - match: { type: route_exact, value: 'descarga-evaluaciones-comges' }
+    target: { id: comges-carga }
+
+  # COMGES: configuración avanzada
+  - match: { type: route_prefix, value: 'voyager.acciones.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.cortes-comges.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.cortes.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.tablas-sensibilidad-comges.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.com-sensitivity-dependencies.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.visualizaciones.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.configurar-indicador-comges.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'voyager.configurar-tipo-indicador.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_prefix, value: 'configurar-indicador-comges.' }
+    target: { id: comges-configuracion }
+  - match: { type: route_exact, value: 'habilitar-meta-comges' }
+    target: { id: comges-configuracion }
+
+  # Metas: reglas exactas antes de los prefijos amplios
+  - match: { type: route_exact, value: 'metas.instrument.index' }
+    target: { id: metas-consulta }
+  - match: { type: route_exact, value: 'metas.instrument.indicators.show' }
+    target: { id: metas-consulta }
+  - match: { type: route_exact, value: 'metas.instrument.indicators.desempeno' }
+    target: { id: metas-consulta }
+  - match: { type: route_exact, value: 'metas.instrument.establishment.results' }
+    target: { id: metas-consulta }
+  - match: { type: route_prefix, value: 'metas.instrument.indicador.' }
+    target: { id: metas-carga }
+  - match: { type: route_prefix, value: 'metas.instrument.establishments.' }
+    target: { id: metas-configuracion }
+  - match: { type: route_prefix, value: 'metas.instrument.indicators.' }
+    target: { id: metas-configuracion }
+  - match: { type: route_exact, value: 'metas.instrument.appeal.attachment.download' }
+    target: { id: metas-carga }
+
+  # Otras áreas del panel
+  - match: { type: route_prefix, value: 'voyager.establecimientos.' }
+    target: { id: establecimientos }
+  - match: { type: route_exact, value: 'establecimientos.panel' }
+    target: { id: establecimientos }
+  - match: { type: route_prefix, value: 'centinela.support.' }
+    target: { id: soporte }
+  - match: { type: route_prefix, value: 'voyager.users.' }
+    target: { id: usuarios-roles }
+  - match: { type: route_prefix, value: 'voyager.roles.' }
+    target: { id: usuarios-roles }
+  - match: { type: route_prefix, value: 'voyager.year.' }
+    target: { id: parametrizacion }
+  - match: { type: route_prefix, value: 'voyager.ambitos-indicadores.' }
+    target: { id: parametrizacion }
+  - match: { type: route_prefix, value: 'voyager.unidades-metas.' }
+    target: { id: parametrizacion }
+  - match: { type: route_prefix, value: 'voyager.instrumentos-evaluacion.' }
+    target: { id: admin-catalogos }
+  - match: { type: route_prefix, value: 'voyager.servicios-de-salud.' }
+    target: { id: admin-catalogos }
+  - match: { type: route_prefix, value: 'voyager.modulos-por-servicio.' }
+    target: { id: admin-catalogos }
+  - match: { type: route_prefix, value: 'voyager.settings.' }
+    target: { id: configuracion-plataforma }
+  - match: { type: route_prefix, value: 'centinela.admin.paneles-publicos' }
+    target: { id: paneles-publicos }
+  - match: { type: route_exact, value: 'centinela.admin.mensajeria' }
+    target: { id: mensajeria }
+  - match: { type: route_exact, value: 'voyager.profile' }
+    target: { id: perfil }
+  - match: { type: route_prefix, value: 'voyager.documentos.' }
+    target: { id: documentos }
+  - match: { type: route_prefix, value: 'voyager.menus.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.bread.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.database.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.compass.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.media.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.instrumentos-locales.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'voyager.pestanas-instrumentos.' }
+    target: { id: herramientas-avanzadas }
+  - match: { type: route_prefix, value: 'acerca-de.' }
+    target: { id: acerca-de-centinela }
+  - match: { type: path_prefix, value: '/admin/acerca-de' }
+    target: { id: acerca-de-centinela }
+  - match: { type: route_prefix, value: 'adp.' }
+    target: { id: adp-en-pausa }

@@ -1,0 +1,1287 @@
+[
+    {
+        "name":  "voyager.dashboard",
+        "uri":  "admin",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.index",
+        "uri":  "admin/{indicatorType}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.appeal.attachment.download",
+        "uri":  "admin/{indicatorType}/apelacion/{appeal}/adjunto/{attachmentIndex}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.establishments.configure",
+        "uri":  "admin/{indicatorType}/configurar-establecimientos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.establishments.indicators",
+        "uri":  "admin/{indicatorType}/configurar-establecimientos/{center}/indicadores",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.carga",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/carga",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.detalle-datos.download",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/detalle-datos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.show",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/establecimiento/{center}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.showUnit",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/establecimiento/{center}/unidad/{measurementUnit}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.center.units",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/establecimiento/{center}/unidades",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicador.plantilla.download",
+        "uri":  "admin/{indicatorType}/indicador/{indicator}/plantilla",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicators.show",
+        "uri":  "admin/{indicatorType}/indicadores/{indicator}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicators.desempeno",
+        "uri":  "admin/{indicatorType}/indicadores/{indicator}/desempeno",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicators.edit",
+        "uri":  "admin/{indicatorType}/indicadores/{indicator}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.indicators.create",
+        "uri":  "admin/{indicatorType}/indicadores/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "metas.instrument.establishment.results",
+        "uri":  "admin/{indicatorType}/resultados-por-establecimiento/{center}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.index",
+        "uri":  "admin/acciones",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.show",
+        "uri":  "admin/acciones/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.edit",
+        "uri":  "admin/acciones/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.restore",
+        "uri":  "admin/acciones/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.create",
+        "uri":  "admin/acciones/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.order",
+        "uri":  "admin/acciones/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.acciones.relation",
+        "uri":  "admin/acciones/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.index",
+        "uri":  "admin/acerca-de",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.adopcion",
+        "uri":  "admin/acerca-de/adopcion",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  null,
+        "uri":  "admin/acerca-de/ciclo",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.ciclo-comges",
+        "uri":  "admin/acerca-de/ciclo-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.ciclo-metas",
+        "uri":  "admin/acerca-de/ciclo-metas",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.modulos",
+        "uri":  "admin/acerca-de/modulos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.releases",
+        "uri":  "admin/acerca-de/releases",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.roles",
+        "uri":  "admin/acerca-de/roles",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "acerca-de.tecnica",
+        "uri":  "admin/acerca-de/tecnica",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.instrument.index",
+        "uri":  "admin/adp",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.agreement",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.appeals",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}/periodo/{period}/apelaciones",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.midterm",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}/periodo/{period}/evaluacion-parcial",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.final",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}/periodo/{period}/final",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.indicator.monthly",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}/periodo/{period}/indicador/{indicator}/carga-mensual",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.preliminary",
+        "uri":  "admin/adp/autoevaluacion/convenio/{agreement}/periodo/{period}/preliminar",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.self_evaluation.agreements",
+        "uri":  "admin/adp/autoevaluacion/convenios",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.catalog.index",
+        "uri":  "admin/adp/catalogo-indicadores",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.catalog.edit",
+        "uri":  "admin/adp/catalogo-indicadores/{item}/editar",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "adp.catalog.create",
+        "uri":  "admin/adp/catalogo-indicadores/crear",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.index",
+        "uri":  "admin/ambitos-indicadores",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.show",
+        "uri":  "admin/ambitos-indicadores/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.edit",
+        "uri":  "admin/ambitos-indicadores/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.restore",
+        "uri":  "admin/ambitos-indicadores/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.create",
+        "uri":  "admin/ambitos-indicadores/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.order",
+        "uri":  "admin/ambitos-indicadores/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.ambitos-indicadores.relation",
+        "uri":  "admin/ambitos-indicadores/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "api.communes.by.province",
+        "uri":  "admin/api/communes-by-province/{provinceId}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "api.provinces.by.region",
+        "uri":  "admin/api/provinces-by-region/{regionId}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.bread.index",
+        "uri":  "admin/bread",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.bread.create",
+        "uri":  "admin/bread/{table}/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.bread.edit",
+        "uri":  "admin/bread/{table}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.bread.delete_relationship",
+        "uri":  "admin/bread/delete_relationship/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "comges.carga-masiva-resultados.index",
+        "uri":  "admin/comges/carga-masiva-resultados",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "comges.carga-masiva-resultados.plantilla",
+        "uri":  "admin/comges/carga-masiva-resultados/plantilla",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "configurar-indicador-comges.upsert",
+        "uri":  "admin/comges/configurar-indicador/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "descargar-verificables-comges",
+        "uri":  "admin/comges/decargar-verificables/{com_indicator_cutoff_id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "descarga-evaluaciones-comges",
+        "uri":  "admin/comges/descarga-evaluaciones",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "habilitar-meta-comges",
+        "uri":  "admin/comges/habilita-meta/{com_sensitivity_table_id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compass.index",
+        "uri":  "admin/compass",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.index",
+        "uri":  "admin/compromisos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.show",
+        "uri":  "admin/compromisos/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.edit",
+        "uri":  "admin/compromisos/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.restore",
+        "uri":  "admin/compromisos/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.create",
+        "uri":  "admin/compromisos/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.structure-order",
+        "uri":  "admin/compromisos/estructura",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.order",
+        "uri":  "admin/compromisos/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.compromisos.relation",
+        "uri":  "admin/compromisos/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.index",
+        "uri":  "admin/com-sensitivity-dependencies",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.show",
+        "uri":  "admin/com-sensitivity-dependencies/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.edit",
+        "uri":  "admin/com-sensitivity-dependencies/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.restore",
+        "uri":  "admin/com-sensitivity-dependencies/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.create",
+        "uri":  "admin/com-sensitivity-dependencies/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.order",
+        "uri":  "admin/com-sensitivity-dependencies/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.com-sensitivity-dependencies.relation",
+        "uri":  "admin/com-sensitivity-dependencies/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.index",
+        "uri":  "admin/configurar-indicador-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.show",
+        "uri":  "admin/configurar-indicador-comges/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.edit",
+        "uri":  "admin/configurar-indicador-comges/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.restore",
+        "uri":  "admin/configurar-indicador-comges/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.create",
+        "uri":  "admin/configurar-indicador-comges/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.order",
+        "uri":  "admin/configurar-indicador-comges/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-indicador-comges.relation",
+        "uri":  "admin/configurar-indicador-comges/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.index",
+        "uri":  "admin/configurar-tipo-indicador",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.show",
+        "uri":  "admin/configurar-tipo-indicador/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.edit",
+        "uri":  "admin/configurar-tipo-indicador/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.restore",
+        "uri":  "admin/configurar-tipo-indicador/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.create",
+        "uri":  "admin/configurar-tipo-indicador/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.order",
+        "uri":  "admin/configurar-tipo-indicador/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.configurar-tipo-indicador.relation",
+        "uri":  "admin/configurar-tipo-indicador/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.index",
+        "uri":  "admin/cortes",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.show",
+        "uri":  "admin/cortes/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.edit",
+        "uri":  "admin/cortes/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.restore",
+        "uri":  "admin/cortes/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.create",
+        "uri":  "admin/cortes/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.order",
+        "uri":  "admin/cortes/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes.relation",
+        "uri":  "admin/cortes/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.index",
+        "uri":  "admin/cortes-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.show",
+        "uri":  "admin/cortes-comges/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.edit",
+        "uri":  "admin/cortes-comges/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.restore",
+        "uri":  "admin/cortes-comges/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.create",
+        "uri":  "admin/cortes-comges/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.order",
+        "uri":  "admin/cortes-comges/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.cortes-comges.relation",
+        "uri":  "admin/cortes-comges/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.dashboard.detail",
+        "uri":  "admin/dashboard/{section}/{slug?}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.database.index",
+        "uri":  "admin/database",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.database.show",
+        "uri":  "admin/database/{database}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.database.edit",
+        "uri":  "admin/database/{database}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.database.create",
+        "uri":  "admin/database/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.index",
+        "uri":  "admin/documentos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.show",
+        "uri":  "admin/documentos/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.edit",
+        "uri":  "admin/documentos/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.restore",
+        "uri":  "admin/documentos/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.create",
+        "uri":  "admin/documentos/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.order",
+        "uri":  "admin/documentos/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.documentos.relation",
+        "uri":  "admin/documentos/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.index",
+        "uri":  "admin/establecimientos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.show",
+        "uri":  "admin/establecimientos/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.edit",
+        "uri":  "admin/establecimientos/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.restore",
+        "uri":  "admin/establecimientos/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.create",
+        "uri":  "admin/establecimientos/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.export",
+        "uri":  "admin/establecimientos/export",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.glosa-equivalences.export",
+        "uri":  "admin/establecimientos/glosa-equivalences/export",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.order",
+        "uri":  "admin/establecimientos/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.establecimientos.relation",
+        "uri":  "admin/establecimientos/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.index",
+        "uri":  "admin/evaluaciones-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.show",
+        "uri":  "admin/evaluaciones-comges/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.edit",
+        "uri":  "admin/evaluaciones-comges/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.restore",
+        "uri":  "admin/evaluaciones-comges/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.create",
+        "uri":  "admin/evaluaciones-comges/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.order",
+        "uri":  "admin/evaluaciones-comges/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.evaluaciones-comges.relation",
+        "uri":  "admin/evaluaciones-comges/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.index",
+        "uri":  "admin/indicadores-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.show",
+        "uri":  "admin/indicadores-comges/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.edit",
+        "uri":  "admin/indicadores-comges/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.restore",
+        "uri":  "admin/indicadores-comges/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.create",
+        "uri":  "admin/indicadores-comges/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.order",
+        "uri":  "admin/indicadores-comges/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.indicadores-comges.relation",
+        "uri":  "admin/indicadores-comges/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.index",
+        "uri":  "admin/instrumentos-evaluacion",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.show",
+        "uri":  "admin/instrumentos-evaluacion/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.edit",
+        "uri":  "admin/instrumentos-evaluacion/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.restore",
+        "uri":  "admin/instrumentos-evaluacion/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.create",
+        "uri":  "admin/instrumentos-evaluacion/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.order",
+        "uri":  "admin/instrumentos-evaluacion/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-evaluacion.relation",
+        "uri":  "admin/instrumentos-evaluacion/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.index",
+        "uri":  "admin/instrumentos-locales",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.show",
+        "uri":  "admin/instrumentos-locales/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.edit",
+        "uri":  "admin/instrumentos-locales/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.restore",
+        "uri":  "admin/instrumentos-locales/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.create",
+        "uri":  "admin/instrumentos-locales/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.order",
+        "uri":  "admin/instrumentos-locales/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.instrumentos-locales.relation",
+        "uri":  "admin/instrumentos-locales/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.login",
+        "uri":  "admin/login",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.media.index",
+        "uri":  "admin/media",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.index",
+        "uri":  "admin/medios-verificacion",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.show",
+        "uri":  "admin/medios-verificacion/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.edit",
+        "uri":  "admin/medios-verificacion/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.restore",
+        "uri":  "admin/medios-verificacion/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.create",
+        "uri":  "admin/medios-verificacion/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.order",
+        "uri":  "admin/medios-verificacion/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.medios-verificacion.relation",
+        "uri":  "admin/medios-verificacion/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.admin.mensajeria",
+        "uri":  "admin/mensajeria",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.index",
+        "uri":  "admin/menus",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.show",
+        "uri":  "admin/menus/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.edit",
+        "uri":  "admin/menus/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.restore",
+        "uri":  "admin/menus/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.builder",
+        "uri":  "admin/menus/{menu}/builder",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.create",
+        "uri":  "admin/menus/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.order",
+        "uri":  "admin/menus/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.menus.relation",
+        "uri":  "admin/menus/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.index",
+        "uri":  "admin/modulos-por-servicio",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.show",
+        "uri":  "admin/modulos-por-servicio/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.edit",
+        "uri":  "admin/modulos-por-servicio/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.restore",
+        "uri":  "admin/modulos-por-servicio/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.create",
+        "uri":  "admin/modulos-por-servicio/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.order",
+        "uri":  "admin/modulos-por-servicio/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.modulos-por-servicio.relation",
+        "uri":  "admin/modulos-por-servicio/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.admin.paneles-publicos",
+        "uri":  "admin/paneles-publicos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.admin.paneles-publicos.show",
+        "uri":  "admin/paneles-publicos/{panel}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.admin.paneles-publicos.edit",
+        "uri":  "admin/paneles-publicos/{panel}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.admin.paneles-publicos.create",
+        "uri":  "admin/paneles-publicos/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "establecimientos.panel",
+        "uri":  "admin/panel-establecimientos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.index",
+        "uri":  "admin/pestanas-instrumentos",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.show",
+        "uri":  "admin/pestanas-instrumentos/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.edit",
+        "uri":  "admin/pestanas-instrumentos/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.restore",
+        "uri":  "admin/pestanas-instrumentos/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.create",
+        "uri":  "admin/pestanas-instrumentos/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.order",
+        "uri":  "admin/pestanas-instrumentos/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.pestanas-instrumentos.relation",
+        "uri":  "admin/pestanas-instrumentos/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.profile",
+        "uri":  "admin/profile",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.index",
+        "uri":  "admin/roles",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.show",
+        "uri":  "admin/roles/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.edit",
+        "uri":  "admin/roles/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.restore",
+        "uri":  "admin/roles/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.create",
+        "uri":  "admin/roles/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.order",
+        "uri":  "admin/roles/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.roles.relation",
+        "uri":  "admin/roles/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.index",
+        "uri":  "admin/servicios-de-salud",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.show",
+        "uri":  "admin/servicios-de-salud/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.edit",
+        "uri":  "admin/servicios-de-salud/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.restore",
+        "uri":  "admin/servicios-de-salud/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.create",
+        "uri":  "admin/servicios-de-salud/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.order",
+        "uri":  "admin/servicios-de-salud/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.servicios-de-salud.relation",
+        "uri":  "admin/servicios-de-salud/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "setIndicatorYear",
+        "uri":  "admin/set-indicator-year/{year_id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.settings.index",
+        "uri":  "admin/settings",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.settings.move_down",
+        "uri":  "admin/settings/{id}/move_down",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.settings.move_up",
+        "uri":  "admin/settings/{id}/move_up",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.index",
+        "uri":  "admin/soporte",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.show",
+        "uri":  "admin/soporte/{supportTicket}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.attachment.download",
+        "uri":  "admin/soporte/{supportTicket}/adjunto",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.requesters.search",
+        "uri":  "admin/soporte/buscar-solicitantes",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.create",
+        "uri":  "admin/soporte/crear",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.instruments.available",
+        "uri":  "admin/soporte/instrumentos-disponibles",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.receivers.index",
+        "uri":  "admin/soporte/receptores",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.receivers.edit",
+        "uri":  "admin/soporte/receptores/{supportTicketReceiver}/editar",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.receivers.users.search",
+        "uri":  "admin/soporte/receptores/buscar-usuarios",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "centinela.support.receivers.create",
+        "uri":  "admin/soporte/receptores/crear",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.index",
+        "uri":  "admin/tablas-sensibilidad-comges",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.show",
+        "uri":  "admin/tablas-sensibilidad-comges/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.edit",
+        "uri":  "admin/tablas-sensibilidad-comges/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.restore",
+        "uri":  "admin/tablas-sensibilidad-comges/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.create",
+        "uri":  "admin/tablas-sensibilidad-comges/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.order",
+        "uri":  "admin/tablas-sensibilidad-comges/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.tablas-sensibilidad-comges.relation",
+        "uri":  "admin/tablas-sensibilidad-comges/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.index",
+        "uri":  "admin/unidades-metas",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.show",
+        "uri":  "admin/unidades-metas/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.edit",
+        "uri":  "admin/unidades-metas/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.restore",
+        "uri":  "admin/unidades-metas/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.create",
+        "uri":  "admin/unidades-metas/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.order",
+        "uri":  "admin/unidades-metas/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.unidades-metas.relation",
+        "uri":  "admin/unidades-metas/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.index",
+        "uri":  "admin/users",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.show",
+        "uri":  "admin/users/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.edit",
+        "uri":  "admin/users/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.restore",
+        "uri":  "admin/users/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.create",
+        "uri":  "admin/users/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.order",
+        "uri":  "admin/users/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.users.relation",
+        "uri":  "admin/users/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.index",
+        "uri":  "admin/visualizaciones",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.show",
+        "uri":  "admin/visualizaciones/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.edit",
+        "uri":  "admin/visualizaciones/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.restore",
+        "uri":  "admin/visualizaciones/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.create",
+        "uri":  "admin/visualizaciones/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.order",
+        "uri":  "admin/visualizaciones/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.visualizaciones.relation",
+        "uri":  "admin/visualizaciones/relation",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.voyager_assets",
+        "uri":  "admin/voyager-assets",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.index",
+        "uri":  "admin/year",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.show",
+        "uri":  "admin/year/{id}",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.edit",
+        "uri":  "admin/year/{id}/edit",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.restore",
+        "uri":  "admin/year/{id}/restore",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.create",
+        "uri":  "admin/year/create",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.order",
+        "uri":  "admin/year/order",
+        "method":  "GET|HEAD"
+    },
+    {
+        "name":  "voyager.year.relation",
+        "uri":  "admin/year/relation",
+        "method":  "GET|HEAD"
+    }
+]

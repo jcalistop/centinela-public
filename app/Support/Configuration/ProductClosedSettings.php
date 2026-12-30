@@ -15,7 +15,7 @@ final class ProductClosedSettings
     public const EXACT_KEYS = [
         'admin.voyager_compass_enabled',
         'module.chat_ia_enabled',
-        'module.user_manual_enabled',
+        'module.login_legal_documents_enabled',
         'module.whatsapp_enabled',
         'notifications.whatsapp_alert_to',
     ];
