@@ -32,6 +32,8 @@ null
 /*.bat
 .devdbrc
 /docs/ss_reloncavi/
+/.ai
+/docs/manual-usuario/build/*
 
 # Skills Cursor generadas por install-agents (no versionar)
 .cursor/skills/sdd-*/

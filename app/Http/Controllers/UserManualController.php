@@ -22,7 +22,7 @@ class UserManualController extends Controller
     public function context(Request $request)
     {
         $routeName = $request->string('route_name')->toString();
-        $path = $request->string('path')->toString();
+        $path = $this->normalizeContextPath($request->string('path')->toString());
 
         if ($routeName === '') {
             $routeName = $this->routeNameFromAdminDashboardPath($path);
@@ -40,7 +40,7 @@ class UserManualController extends Controller
             $path !== '' ? $path : null,
         );
 
-        $doc = $this->manuals->find($id);
+        $doc = $this->manuals->findForContext($id);
 
         if (! $doc) {
             return response()->json([
@@ -94,5 +94,24 @@ class UserManualController extends Controller
         }
 
         return preg_match('#^/admin/?$#', $pathOnly) === 1 ? 'voyager.dashboard' : '';
+    }
+
+    private function normalizeContextPath(string $path): string
+    {
+        if ($path === '') {
+            return '';
+        }
+
+        $pathOnly = parse_url($path, PHP_URL_PATH);
+        if (! is_string($pathOnly) || $pathOnly === '') {
+            $pathOnly = $path;
+        }
+
+        $basePath = rtrim((string) parse_url((string) config('app.url'), PHP_URL_PATH), '/');
+        if ($basePath !== '' && ($pathOnly === $basePath || str_starts_with($pathOnly, $basePath.'/'))) {
+            $pathOnly = substr($pathOnly, strlen($basePath));
+        }
+
+        return $pathOnly === '' ? '/' : $pathOnly;
     }
 }

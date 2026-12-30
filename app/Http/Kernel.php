@@ -4,6 +4,7 @@ namespace App\Http;
 
 use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\ConvertEmptyStringsToNull;
 use App\Http\Middleware\DenyAgentMutations;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\EnforceUploadSizeLimit;
@@ -35,7 +36,6 @@ use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
-use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Foundation\Http\Middleware\ValidatePostSize;
 use Illuminate\Http\Middleware\HandleCors;

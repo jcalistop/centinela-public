@@ -119,7 +119,9 @@ Integración en layout admin; sin restricción por rol distinta a acceso `/admin
 | Acción | admin | parametrizador | control-gestion | referente | visualizador |
 | ------ | ----- | -------------- | --------------- | --------- | ------------ |
 | Ver ayuda drawer | T | T | T | T | T |
-| Editar páginas manual | T | T | — | — | — |
+| Editar páginas manual | — | — | — | — | — |
+
+El manual contextual es contenido versionado en `resources/user-manual/` (revisión por repositorio). No existe editor web en la plataforma. Actualizado 2026-12-29.
 
 ### Visualizador SNSS (establecimientos)
 

@@ -108,6 +108,8 @@ class FilamentProductClosedTest extends TestCase
             $keys->contains(fn (string $key): bool => ProductClosedSettings::isHiddenKey($key))
         );
         $this->assertTrue($keys->contains('module.public_dashboard_enabled'));
+        $this->assertTrue($keys->contains('module.user_manual_enabled'));
+        $this->assertFalse($keys->contains('module.login_legal_documents_enabled'));
     }
 
     public function test_voyager_settings_does_not_show_site_tab(): void
@@ -152,7 +154,8 @@ class FilamentProductClosedTest extends TestCase
             ->assertDontSee('module.filament_settings_enabled', false)
             ->assertDontSee('admin.voyager_compass_enabled', false)
             ->assertDontSee('module.chat_ia_enabled', false)
-            ->assertDontSee('module.user_manual_enabled', false)
+            ->assertSee('module.user_manual_enabled', false)
+            ->assertDontSee('module.login_legal_documents_enabled', false)
             ->assertDontSee('module.whatsapp_enabled', false)
             ->assertDontSee('notifications.whatsapp_alert_to', false)
             ->assertSee('module.public_dashboard_enabled', false);
@@ -213,6 +216,15 @@ class FilamentProductClosedTest extends TestCase
                 'details' => '{"default":"Off","options":{"On":"Activado","Off":"Desactivado"}}',
                 'type' => 'radio_btn',
                 'order' => 6,
+                'group' => 'Modulos',
+            ],
+            [
+                'key' => 'module.login_legal_documents_enabled',
+                'display_name' => 'Documentos legales en login',
+                'value' => 'Off',
+                'details' => '{"default":"On","options":{"On":"Activado","Off":"Desactivado"}}',
+                'type' => 'radio_btn',
+                'order' => 9,
                 'group' => 'Modulos',
             ],
             [
