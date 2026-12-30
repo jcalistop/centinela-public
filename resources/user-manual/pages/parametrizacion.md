@@ -3,7 +3,7 @@ id: parametrizacion
 title: Parámetros y catálogos
 summary: Años, ámbitos de indicadores y unidades de Metas que usan todos los Servicios.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 100
 ---

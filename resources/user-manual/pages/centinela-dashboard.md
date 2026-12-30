@@ -3,7 +3,7 @@ id: centinela-dashboard
 title: Panel principal de Centinela
 summary: Qué muestra el inicio, cómo cambiar el año y qué revisar antes de operar.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 10
 ---

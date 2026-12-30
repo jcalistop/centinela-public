@@ -3,7 +3,7 @@ id: metas-configuracion
 title: Metas — configuración del ciclo
 summary: Etapa vigente, establecimientos, responsables e indicadores del Servicio.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 60
 ---

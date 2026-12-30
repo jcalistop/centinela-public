@@ -3,7 +3,7 @@ id: perfil
 title: Perfil
 summary: Datos de tu cuenta, edición del perfil y cierre de sesión.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 150
 ---

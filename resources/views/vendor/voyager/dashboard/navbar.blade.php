@@ -114,11 +114,21 @@
                 </a>
             @endif
             @if (config('centinela.user_manual.enabled') && \App\Helpers\ModuleAccess::canAccess('manual_usuario'))
-                <a href="#" id="user-manual-open" class="navbar-text" role="button" aria-expanded="false"
-                    title="Ayuda">
-                    <i class="voyager-question"></i>
-                    <span class="hidden-xs">Ayuda</span>
-                </a>
+                <button
+                    type="button"
+                    id="user-manual-open"
+                    class="um-help-trigger"
+                    aria-expanded="false"
+                    aria-controls="user-manual-drawer"
+                    aria-haspopup="dialog"
+                    aria-label="Abrir la ayuda de esta pantalla"
+                    title="Abrir la ayuda de esta pantalla"
+                >
+                    <span class="um-help-trigger__icon" aria-hidden="true">
+                        <x-um-icon name="help" />
+                    </span>
+                    <span class="um-help-trigger__label">Ayuda</span>
+                </button>
             @endif
             <span class="navbar-text" style="margin: 4px;">
                 <x-dropdown-from-model-component model="App\Models\Year" field="ano" route="setIndicatorYear" />

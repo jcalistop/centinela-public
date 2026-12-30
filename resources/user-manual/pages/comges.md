@@ -3,7 +3,7 @@ id: comges
 title: COMGES — consulta y detalle
 summary: Pestañas, filtros y ficha del indicador para revisar o gestionar compromisos.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 20
 ---

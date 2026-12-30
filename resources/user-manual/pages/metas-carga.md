@@ -3,7 +3,7 @@ id: metas-carga
 title: Metas — carga de datos
 summary: Carga masiva con plantilla XLSX y carga manual por establecimiento y período.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 50
 ---

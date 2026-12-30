@@ -3,7 +3,7 @@ id: documentos
 title: Documentos
 summary: Repositorio documental de los instrumentos y archivos que se muestran en sus pestañas.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 170
 ---

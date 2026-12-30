@@ -3,7 +3,7 @@ id: general
 title: Ayuda general
 summary: Qué revisar cuando esta pantalla no tiene una ficha específica.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 999
 listed: false

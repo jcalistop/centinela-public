@@ -3,7 +3,7 @@ id: adp-en-pausa
 title: ADP — módulo en pausa
 summary: Por qué ADP aparece deshabilitado y cómo actuar mientras siga en pausa.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 200
 ---

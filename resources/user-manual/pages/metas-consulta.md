@@ -3,7 +3,7 @@ id: metas-consulta
 title: Metas — catálogo y ficha
 summary: Cómo consultar el catálogo, la etapa vigente y el detalle de un indicador de Metas.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 40
 ---

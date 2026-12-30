@@ -3,7 +3,7 @@ id: usuarios-roles
 title: Usuarios y roles
 summary: Directorio, creación y edición de cuentas, y significado de los perfiles.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 90
 ---

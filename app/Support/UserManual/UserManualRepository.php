@@ -9,6 +9,8 @@ use Illuminate\Support\Str;
 
 class UserManualRepository
 {
+    private const CACHE_VERSION = 'ux-1';
+
     public function __construct(
         private readonly UserManualIndex $index,
         private readonly UserManualRenderer $renderer,
@@ -35,7 +37,7 @@ class UserManualRepository
         }
 
         $mtime = File::lastModified($file);
-        $cacheKey = "user-manual:page:{$id}:{$mtime}:".md5($file);
+        $cacheKey = 'user-manual:'.self::CACHE_VERSION.":page:{$id}:{$mtime}:".md5($file);
 
         $page = Cache::rememberForever($cacheKey, function () use ($id, $file) {
             $markdown = File::get($file);
@@ -50,6 +52,7 @@ class UserManualRepository
                 frontMatter: is_array($front) ? $front : [],
                 markdown: $markdown,
                 html: (string) ($rendered['html'] ?? ''),
+                toc: is_array($rendered['toc'] ?? null) ? $rendered['toc'] : [],
             );
         });
 

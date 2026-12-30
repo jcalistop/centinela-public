@@ -3,7 +3,7 @@ id: comges-carga
 title: Cargar COMGES
 summary: Evaluación por acción y medios de verificación en los cortes habilitados.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 30
 ---

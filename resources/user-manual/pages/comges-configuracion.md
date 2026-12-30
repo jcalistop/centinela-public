@@ -3,7 +3,7 @@ id: comges-configuracion
 title: Configuración COMGES
 summary: Pantallas avanzadas de catálogo, cortes, sensibilidad, visualizaciones y configuración por indicador.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 160
 ---

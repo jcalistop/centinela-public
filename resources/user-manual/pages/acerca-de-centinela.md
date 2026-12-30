@@ -3,7 +3,7 @@ id: acerca-de-centinela
 title: Acerca de Centinela
 summary: Resumen, módulos, roles, ciclos de los instrumentos y versiones desplegadas.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 190
 ---

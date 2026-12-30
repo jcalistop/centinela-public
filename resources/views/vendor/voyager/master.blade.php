@@ -20,6 +20,9 @@
 
     <!-- App CSS -->
     <link rel="stylesheet" href="{{ voyager_asset('css/app.css') }}">
+    @if (config('centinela.user_manual.enabled'))
+        <link rel="stylesheet" href="{{ asset('css/centinela-user-manual.css') }}?v={{ filemtime(public_path('css/centinela-user-manual.css')) }}">
+    @endif
 
     @yield('css')
     @if (__('voyager::generic.is_rtl') == 'true')
@@ -54,117 +57,6 @@
             --imagen-de-fondo: url('{{ $adminBackgroundImageUrl }}');
         }
     </style>
-
-    @if (config('centinela.user_manual.enabled'))
-        <style>
-            .user-manual-backdrop {
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.35);
-                z-index: 1040;
-            }
-
-            .user-manual-drawer {
-                position: fixed;
-                top: 0;
-                right: 0;
-                height: 100%;
-                width: min(560px, 92vw);
-                background: #fff;
-                border-left: 1px solid #e5e5e5;
-                z-index: 1050;
-                transform: translateX(100%);
-                transition: transform 150ms ease-out;
-                display: flex;
-                flex-direction: column;
-            }
-
-            .user-manual-drawer.is-open {
-                transform: translateX(0);
-            }
-
-            .user-manual-drawer__header {
-                padding: 12px 14px;
-                border-bottom: 1px solid #e5e5e5;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-            }
-
-            .user-manual-drawer__title {
-                font-weight: 600;
-                font-size: 14px;
-            }
-
-            .user-manual-drawer__actions {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .user-manual-drawer__link {
-                font-size: 12px;
-            }
-
-            .user-manual-drawer__close {
-                background: transparent;
-                border: 0;
-                font-size: 22px;
-                line-height: 1;
-                padding: 0 6px;
-            }
-
-            .user-manual-drawer__body {
-                padding: 14px;
-                overflow: auto;
-            }
-
-            .user-manual-content img {
-                display: block;
-                max-width: 100%;
-                height: auto;
-                margin: 12px 0;
-            }
-
-            .user-manual-content img[src*="/docs/diagrams/"] {
-                border: 1px solid #e5e5e5;
-                border-radius: 4px;
-                background: #fff;
-            }
-
-            .user-manual-content h1,
-            .user-manual-content h2,
-            .user-manual-content h3 {
-                margin-top: 16px;
-            }
-
-            .um-admonition {
-                border: 1px solid #e5e5e5;
-                border-left-width: 4px;
-                border-radius: 6px;
-                padding: 10px 12px;
-                margin: 10px 0;
-                background: #fafafa;
-            }
-
-            .um-admonition--info {
-                border-left-color: #22A7F0;
-            }
-
-            .um-admonition--warning {
-                border-left-color: #f0ad4e;
-            }
-
-            .um-admonition--tip {
-                border-left-color: #5cb85c;
-            }
-
-            .um-admonition--danger {
-                border-left-color: #d9534f;
-            }
-        </style>
-    @endif
 
     @if (!empty(config('voyager.additional_css')))<!-- Additional CSS -->
         @foreach (config('voyager.additional_css') as $css)
@@ -255,25 +147,53 @@
     @endif
 
     @if (config('centinela.user_manual.enabled') && \App\Helpers\ModuleAccess::canAccess('manual_usuario'))
-        <div id="user-manual-drawer" class="user-manual-drawer" aria-hidden="true">
+        <div
+            id="user-manual-drawer"
+            class="user-manual-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="user-manual-title"
+            aria-describedby="user-manual-summary"
+            aria-hidden="true"
+            inert
+        >
             <div class="user-manual-drawer__header">
-                <div class="user-manual-drawer__title" id="user-manual-title">Ayuda</div>
+                <div class="user-manual-drawer__heading">
+                    <span class="user-manual-drawer__mark" aria-hidden="true">
+                        <x-um-icon name="help" />
+                    </span>
+                    <div class="user-manual-drawer__titles">
+                        <div class="user-manual-drawer__eyebrow">Ayuda contextual</div>
+                        <div class="user-manual-drawer__title" id="user-manual-title">Ayuda</div>
+                        <div class="user-manual-drawer__summary" id="user-manual-summary" hidden></div>
+                        <div class="user-manual-drawer__meta" id="user-manual-meta" hidden></div>
+                    </div>
+                </div>
                 <div class="user-manual-drawer__actions">
                     <a href="{{ route('user-manual.index') }}" class="user-manual-drawer__link"
                         id="user-manual-index-link">
-                        Índice
+                        <x-um-icon name="book-open" />
+                        <span>Índice</span>
                     </a>
                     <a href="#" target="_blank" rel="noopener" class="user-manual-drawer__link"
-                        id="user-manual-full-link" style="display:none;">
-                        Abrir
+                        id="user-manual-full-link" hidden>
+                        <span>Abrir</span>
+                        <x-um-icon name="arrow-up-right" />
                     </a>
-                    <button type="button" class="user-manual-drawer__close" id="user-manual-close" aria-label="Cerrar">
-                        ×
+                    <button type="button" class="user-manual-drawer__close" id="user-manual-close" aria-label="Cerrar ayuda">
+                        <span aria-hidden="true">×</span>
                     </button>
                 </div>
             </div>
-            <div class="user-manual-drawer__body user-manual-content" id="user-manual-body">
-                <p>Cargando…</p>
+            <div class="user-manual-drawer__body user-manual-content" id="user-manual-body" aria-live="polite" aria-busy="true">
+                <div class="um-skeleton" aria-hidden="true">
+                    <div class="um-skeleton__line um-skeleton__line--title"></div>
+                    <div class="um-skeleton__line"></div>
+                    <div class="um-skeleton__line um-skeleton__line--short"></div>
+                    <div class="um-skeleton__line um-skeleton__line--title um-skeleton__line--spaced"></div>
+                    <div class="um-skeleton__line"></div>
+                    <div class="um-skeleton__line um-skeleton__line--medium"></div>
+                </div>
             </div>
         </div>
         <div id="user-manual-backdrop" class="user-manual-backdrop" style="display:none;"></div>
@@ -347,21 +267,103 @@
                     const body = document.getElementById('user-manual-body');
                     const title = document.getElementById('user-manual-title');
                     const fullLink = document.getElementById('user-manual-full-link');
+                    const summary = document.getElementById('user-manual-summary');
+                    const meta = document.getElementById('user-manual-meta');
+                    const indexUrl = @json(route('user-manual.index'));
+                    const errorIcon = @json(\App\Support\UserManual\UserManualIcon::render('alert-triangle', 'um-icon'));
+                    let lastFocusedElement = null;
+                    let requestToken = 0;
 
-                    if (!openBtn || !drawer || !backdrop || !closeBtn || !body || !title || !fullLink) {
+                    if (!openBtn || !drawer || !backdrop || !closeBtn || !body || !title || !fullLink || !summary || !meta) {
                         return;
                     }
 
+                    function focusableElements() {
+                        return Array.from(drawer.querySelectorAll(
+                            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                        )).filter((element) => element.getClientRects().length > 0);
+                    }
+
+                    function setSummary(value) {
+                        const text = typeof value === 'string' ? value.trim() : '';
+                        summary.textContent = text;
+                        summary.hidden = text === '';
+                    }
+
+                    function setMeta(metaData) {
+                        const parts = [];
+                        if (metaData && typeof metaData.updated_at === 'string' && metaData.updated_at.trim() !== '') {
+                            parts.push('Actualizado ' + metaData.updated_at.trim());
+                        }
+                        if (metaData && typeof metaData.owner === 'string' && metaData.owner.trim() !== '') {
+                            parts.push(metaData.owner.trim());
+                        }
+                        meta.textContent = parts.join(' · ');
+                        meta.hidden = parts.length === 0;
+                    }
+
                     function setOpen(isOpen) {
+                        if (isOpen === drawer.classList.contains('is-open')) {
+                            return;
+                        }
+
+                        if (isOpen) {
+                            lastFocusedElement = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+                                ? document.activeElement
+                                : openBtn;
+                        } else {
+                            requestToken++;
+                        }
+
                         drawer.classList.toggle('is-open', isOpen);
                         drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+                        drawer.toggleAttribute('inert', !isOpen);
                         backdrop.style.display = isOpen ? 'block' : 'none';
+                        openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                        document.body.classList.toggle('um-drawer-open', isOpen);
+
+                        if (isOpen) {
+                            closeBtn.focus();
+                        } else {
+                            const target = lastFocusedElement && document.contains(lastFocusedElement)
+                                ? lastFocusedElement
+                                : openBtn;
+                            target.focus();
+                        }
+                    }
+
+                    function showSkeleton() {
+                        body.setAttribute('aria-busy', 'true');
+                        body.innerHTML =
+                            '<div class="um-skeleton" aria-hidden="true">' +
+                            '<div class="um-skeleton__line um-skeleton__line--title"></div>' +
+                            '<div class="um-skeleton__line"></div>' +
+                            '<div class="um-skeleton__line um-skeleton__line--short"></div>' +
+                            '<div class="um-skeleton__line um-skeleton__line--title um-skeleton__line--spaced"></div>' +
+                            '<div class="um-skeleton__line"></div>' +
+                            '<div class="um-skeleton__line um-skeleton__line--medium"></div>' +
+                            '</div>';
+                    }
+
+                    function showError(message) {
+                        body.setAttribute('aria-busy', 'false');
+                        body.innerHTML =
+                            '<div class="um-state um-state--error">' +
+                            '<div class="um-state__icon" aria-hidden="true">' + errorIcon + '</div>' +
+                            '<div class="um-state__title">No se pudo cargar la ayuda</div>' +
+                            '<div class="um-state__text">' + escapeHtml(message) + '</div>' +
+                            '<a class="um-button" href="' + escapeHtml(indexUrl) + '"><span>Ir al índice</span></a>' +
+                            '</div>';
                     }
 
                     async function loadContext() {
-                        body.innerHTML = '<p>Cargando…</p>';
+                        const token = ++requestToken;
+                        showSkeleton();
                         title.textContent = 'Ayuda';
-                        fullLink.style.display = 'none';
+                        setSummary('');
+                        setMeta(null);
+                        fullLink.hidden = true;
+                        fullLink.removeAttribute('href');
 
                         const url = new URL('{{ route('user-manual.context') }}', window.location.origin);
                         url.searchParams.set('path', window.location.pathname);
@@ -375,21 +377,36 @@
                                     'X-Requested-With': 'XMLHttpRequest'
                                 }
                             });
+                            if (!res.ok) {
+                                throw new Error('HTTP ' + res.status);
+                            }
                             const data = await res.json();
+                            if (token !== requestToken) {
+                                return;
+                            }
 
                             title.textContent = data.title ? String(data.title) : 'Ayuda';
-                            body.innerHTML = data.html ? String(data.html) : '<p>No hay manual disponible.</p>';
+                            setSummary(data.meta && data.meta.summary);
+                            setMeta(data.meta || null);
+                            body.innerHTML = data.html ? String(data.html) : '';
+                            body.setAttribute('aria-busy', 'false');
+
+                            if (!data.html) {
+                                body.innerHTML = '<div class="um-state"><div class="um-state__title">No hay manual disponible</div>' +
+                                    '<p class="um-state__text">Esta pantalla todavía no tiene una ficha.</p></div>';
+                            }
 
                             if (data.url) {
                                 fullLink.href = data.url;
-                                fullLink.style.display = 'inline';
+                                fullLink.hidden = false;
                             }
 
                             renderMermaid(body);
                         } catch (e) {
-                            body.innerHTML =
-                                '<p><strong>Error:</strong> no se pudo cargar la ayuda.</p><p style="font-size:12px;color:#666;">' +
-                                escapeHtml(e && e.message ? e.message : e) + '</p>';
+                            if (token !== requestToken) {
+                                return;
+                            }
+                            showError(e && e.message ? e.message : e);
                         }
                     }
 
@@ -408,8 +425,37 @@
                     });
 
                     document.addEventListener('keydown', function(e) {
+                        if (!drawer.classList.contains('is-open')) {
+                            return;
+                        }
+
                         if (e.key === 'Escape') {
+                            e.preventDefault();
                             setOpen(false);
+                            return;
+                        }
+
+                        if (e.key !== 'Tab') {
+                            return;
+                        }
+
+                        const focusable = focusableElements();
+                        if (focusable.length === 0) {
+                            e.preventDefault();
+                            return;
+                        }
+
+                        const first = focusable[0];
+                        const last = focusable[focusable.length - 1];
+                        if (e.shiftKey && document.activeElement === first) {
+                            e.preventDefault();
+                            last.focus();
+                        } else if (!e.shiftKey && document.activeElement === last) {
+                            e.preventDefault();
+                            first.focus();
+                        } else if (!drawer.contains(document.activeElement)) {
+                            e.preventDefault();
+                            first.focus();
                         }
                     });
                 }

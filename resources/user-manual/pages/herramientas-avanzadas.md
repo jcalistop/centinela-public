@@ -3,7 +3,7 @@ id: herramientas-avanzadas
 title: Herramientas avanzadas
 summary: Menús, BREAD, Base de Datos, Compás, media e instrumentos locales. Uso excepcional.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 180
 ---

@@ -3,7 +3,7 @@ id: configuracion-plataforma
 title: Configuración de la plataforma
 summary: Apariencia, módulos, notificaciones y ajustes globales del panel.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 120
 ---

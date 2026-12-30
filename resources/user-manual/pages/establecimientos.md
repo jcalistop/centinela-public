@@ -3,7 +3,7 @@ id: establecimientos
 title: Establecimientos
 summary: Catálogo territorial, mapa, filtros, ficha y exportación de establecimientos.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 70
 ---

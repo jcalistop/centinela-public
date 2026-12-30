@@ -3,7 +3,7 @@ id: soporte
 title: Soporte
 summary: Bandeja de tickets, creación de solicitudes y seguimiento de estados.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 80
 ---

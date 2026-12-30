@@ -6,6 +6,7 @@ Contenido en Markdown que alimenta la **Ayuda** del panel `/admin`. El drawer re
 
 - `index.yaml`: orden de las reglas de resolución (`route_exact`, `route_prefix`, `route_regex`, `path_prefix`; primera coincidencia gana).
 - `pages/<id>.md`: una ficha por archivo.
+- `public/css/centinela-user-manual.css`: presentación del drawer, del índice y de las fichas.
 
 ## Front matter
 
@@ -32,6 +33,8 @@ Mantén la ficha en 250–450 palabras, con foco en una pantalla o familia de pa
 5. **Ver también** — enlaces a otras fichas o al [índice](/admin/user-manual).
 
 Evita secretos, datos personales, capturas y instrucciones destructivas. La ayuda no es un control de acceso: si una persona tiene el módulo activo, puede leer cualquier ficha aunque no tenga permiso para la pantalla.
+
+Los `##` se convierten en secciones con ícono mediante `UserManualContentDecorator`: escribe Markdown normal (encabezados, párrafos, listas, blockquotes y tablas), no HTML.
 
 ## Agregar o cambiar una ruta
 

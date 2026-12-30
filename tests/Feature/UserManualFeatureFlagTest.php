@@ -67,7 +67,44 @@ class UserManualFeatureFlagTest extends TestCase
         $this->actingAs($this->user)
             ->withSession(['indicator_year' => $this->year])
             ->get(route('user-manual.index'))
-            ->assertOk();
+            ->assertOk()
+            ->assertSee('um-card-grid', false)
+            ->assertSee('id="um-page-search"', false)
+            ->assertSee('um-hero__title', false);
+    }
+
+    /** @test */
+    public function user_manual_show_renders_the_page_hero_and_section_toc(): void
+    {
+        config(['centinela.user_manual.enabled' => true]);
+
+        $this->actingAs($this->user)
+            ->withSession(['indicator_year' => $this->year])
+            ->get(route('user-manual.show', ['id' => 'comges']))
+            ->assertOk()
+            ->assertSee('um-hero__title', false)
+            ->assertSee('um-toc', false)
+            ->assertSee('um-section--intro', false)
+            ->assertSee('um-section--roles', false)
+            ->assertSee('um-section--related', false);
+    }
+
+    /** @test */
+    public function user_manual_drawer_exposes_dialog_markup_and_loading_state(): void
+    {
+        config(['centinela.user_manual.enabled' => true]);
+
+        $this->actingAs($this->user)
+            ->withSession(['indicator_year' => $this->year])
+            ->get(route('user-manual.index'))
+            ->assertOk()
+            ->assertSee('class="um-help-trigger"', false)
+            ->assertSee('aria-controls="user-manual-drawer"', false)
+            ->assertSee('aria-haspopup="dialog"', false)
+            ->assertSee('role="dialog"', false)
+            ->assertSee('aria-modal="true"', false)
+            ->assertSee('id="user-manual-summary"', false)
+            ->assertSee('um-skeleton', false);
     }
 
     /** @test */

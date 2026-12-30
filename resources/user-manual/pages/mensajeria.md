@@ -3,7 +3,7 @@ id: mensajeria
 title: Mensajería
 summary: Envío de correos por audiencia, cálculo de destinatarios y seguimiento de campañas.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 140
 ---

@@ -3,7 +3,7 @@ id: admin-catalogos
 title: Instrumentos, Servicios y módulos
 summary: Habilitación global de instrumentos, Servicios de Salud y módulos por Servicio.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 110
 ---

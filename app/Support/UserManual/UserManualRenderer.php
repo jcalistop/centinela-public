@@ -18,7 +18,7 @@ use League\CommonMark\MarkdownConverter;
 class UserManualRenderer
 {
     /**
-     * @return array{html: string, frontMatter: array<string, mixed>}
+     * @return array{html: string, frontMatter: array<string, mixed>, toc: list<array{id: string, title: string, kind: string}>}
      */
     public function render(string $markdown): array
     {
@@ -30,9 +30,14 @@ class UserManualRenderer
             $frontMatter = $result->getFrontMatter();
         }
 
+        $decorated = (new UserManualContentDecorator)->decorate(
+            MarkdownMermaid::rewriteAppRelativeUrls($result->getContent()),
+        );
+
         return [
-            'html' => MarkdownMermaid::rewriteAppRelativeUrls($result->getContent()),
+            'html' => $decorated['html'],
             'frontMatter' => is_array($frontMatter) ? $frontMatter : [],
+            'toc' => $decorated['toc'],
         ];
     }
 

@@ -3,7 +3,7 @@ id: paneles-publicos
 title: Paneles públicos
 summary: Curaduría de los paneles publicados en la portada pública de Centinela.
 status: published
-owner: Equipo Centinela
+owner: José Calisto Peñafiel
 updated_at: '2026-12-29'
 order: 130
 ---
