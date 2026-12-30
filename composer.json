@@ -97,7 +97,11 @@
                 "PKSA-3r5d-mb8f-1qw9": "Mismo GHSA-5vg9-5847-vvmq; Laravel 11 sin backport; mitigaci\u00f3n RejectCrlfInMailAddresses.",
                 "PKSA-m5cs-t1y6-qpcs": "Laravel 11 sin backport; Centinela no usa temporarySignedRoute (auditor\u00eda 2026-06-17).",
                 "CVE-2026-114509": "Laravel 11 sin backport (parche solo 12.68+/13.29+); Centinela no usa TokenGuard (auth.php solo web; API Sanctum).",
-                "PKSA-b41t-wbzk-9q51": "Mismo GHSA-f9x3-7vq9-cph6; Laravel 11 sin backport; no hay guard driver=token."
+                "PKSA-b41t-wbzk-9q51": "Mismo GHSA-f9x3-7vq9-cph6; Laravel 11 sin backport; no hay guard driver=token.",
+                "CVE-2026-142610": "Laravel 11 sin backport (parche solo 12.74+/13.44.1+); mitigaci\u00f3n BoundedExponentValidator.",
+                "PKSA-7567-ypy7-f3yn": "Mismo GHSA-c25c-x5r7-2v5m; Laravel 11 sin backport; mitigaci\u00f3n BoundedExponentValidator.",
+                "CVE-2026-142612": "Laravel 11 sin backport (parche solo 12.74+/13.38+); mitigaci\u00f3n LimitsInputKeyBytes.",
+                "PKSA-273f-gxck-7gpy": "Mismo GHSA-8h64-cpq2-9h2g; Laravel 11 sin backport; mitigaci\u00f3n LimitsInputKeyBytes."
             }
         }
     },
