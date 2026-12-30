@@ -14,12 +14,16 @@
                         @if (empty($pages))
                             <p>No hay manuales disponibles.</p>
                         @else
+                            <p class="text-muted">
+                                Elige una ficha para revisar la ayuda de una pantalla. También puedes abrir
+                                <strong>Ayuda</strong> desde la barra superior mientras trabajas.
+                            </p>
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
                                         <tr>
                                             <th>Título</th>
-                                            <th>Estado</th>
+                                            <th>Resumen</th>
                                             <th>Actualizado</th>
                                             <th></th>
                                         </tr>
@@ -27,8 +31,8 @@
                                     <tbody>
                                         @foreach ($pages as $page)
                                             <tr>
-                                                <td>{{ $page['title'] }}</td>
-                                                <td>{{ $page['status'] ?? '-' }}</td>
+                                                <td><strong>{{ $page['title'] }}</strong></td>
+                                                <td>{{ $page['summary'] ?? '-' }}</td>
                                                 <td>{{ $page['updated_at'] ?? '-' }}</td>
                                                 <td class="text-right">
                                                     <a class="btn btn-sm btn-primary"
@@ -48,4 +52,3 @@
         </div>
     </div>
 @endsection
-

@@ -332,7 +332,7 @@ Route::group(['prefix' => 'admin'], function () {
         });
     }
 
-    Route::prefix('user-manual')->middleware('module.access:manual_usuario')->group(function () {
+    Route::prefix('user-manual')->middleware(['auth', 'module.access:manual_usuario'])->group(function () {
         Route::get('/', [UserManualController::class, 'index'])->name('user-manual.index');
         Route::get('context', [UserManualController::class, 'context'])->name('user-manual.context');
         Route::get('{id}', [UserManualController::class, 'show'])->name('user-manual.show');

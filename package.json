@@ -4,6 +4,7 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
+        "manual:build": "node docs/manual-usuario/tools/build-pdf.mjs",
         "diagrams:build": "node scripts/build-diagrams.mjs",
         "diagrams:export-ciclo-comges": "node scripts/export-archify-diagram-svg.mjs",
         "diagrams:export-ciclo-metas": "node scripts/export-archify-diagram-svg.mjs docs/architecture/modules/metas/ciclo-metas/centinela-ciclo-metas.workflow.json docs/architecture/modules/metas/ciclo-metas/centinela-ciclo-metas.html public/docs/diagrams/ciclo-metas.svg",
@@ -17,6 +18,8 @@
         "axios": "^1.21.1",
         "bootstrap": "^5.3.9",
         "laravel-vite-plugin": "^3.2.1",
+        "marked": "^4.3.0",
+        "puppeteer": "25.16.0",
         "sass": "^1.108.2",
         "tailwindcss": "^4.3.5",
         "vite": "^8.3.8"
