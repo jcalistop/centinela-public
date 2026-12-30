@@ -21,6 +21,7 @@ use App\Services\Releases\DeployedReleaseState;
 use App\Support\Carbon\StrftimeFormatConverter;
 use App\Support\Configuration\AdminBackgroundImage;
 use App\Support\Configuration\ConfigurationService;
+use App\Support\Validation\BoundedExponentValidator;
 use App\Support\Voyager\YearDropdownCatalog;
 use App\View\Composers\VoyagerDashboardComposer;
 use App\View\Composers\VoyagerMasterComposer;
@@ -31,6 +32,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -80,6 +82,8 @@ class AppServiceProvider extends ServiceProvider
         };
         Carbon::macro('formatLocalized', $formatLocalized);
         CarbonImmutable::macro('formatLocalized', $formatLocalized);
+
+        Validator::resolver(fn ($translator, array $data, array $rules, array $messages, array $attributes): BoundedExponentValidator => new BoundedExponentValidator($translator, $data, $rules, $messages, $attributes));
 
         if (! $this->app->runningInConsole() || $this->app->runningUnitTests()) {
             try {
